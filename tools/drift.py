@@ -20,8 +20,11 @@ SHARED = (
     "gradlew.bat",
     ".editorconfig",
     ".github/workflows/",
+    "config/detekt/",
+    "AGENTS.md",
+    "docs/adr/0000-template.md",
 )
-TOOLCHAIN = ("agp", "kotlin", "ksp", "hilt", "composeBom", "pvot")
+TOOLCHAIN = ("agp", "kotlin", "ksp", "hilt", "composeBom", "pvot", "ktfmt", "spotless", "detekt", "composeRules")
 
 
 def shared_files():
