@@ -20,6 +20,8 @@ import kotlinx.coroutines.launch
 import org.prauga.template.core.data.ItemRepository
 import org.prauga.template.core.model.Item
 
+private const val STOP_TIMEOUT_MILLIS = 5_000L
+
 @HiltViewModel
 class HomeViewModel @Inject constructor(private val repository: ItemRepository) : ViewModel() {
     private val attempt = MutableStateFlow(0)
@@ -32,7 +34,11 @@ class HomeViewModel @Inject constructor(private val repository: ItemRepository) 
                     .map<List<Item>, UiState<List<Item>>> { UiState.Success(it) }
                     .catch { emit(UiState.Error(it.message.orEmpty(), it)) }
             }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState.Loading)
+            .stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS),
+                UiState.Loading,
+            )
 
     fun onEvent(event: HomeEvent) {
         when (event) {
