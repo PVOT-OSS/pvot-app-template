@@ -23,6 +23,7 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                     sourceCompatibility = JAVA_VERSION
                     targetCompatibility = JAVA_VERSION
                 }
+                lint { applyPvotDefaults(target) }
             }
             dependencies { add("testImplementation", libs.lib("junit")) }
         }

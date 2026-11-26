@@ -24,6 +24,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                     sourceCompatibility = JAVA_VERSION
                     targetCompatibility = JAVA_VERSION
                 }
+                lint { applyPvotDefaults(target) }
                 dependenciesInfo {
                     includeInApk = false
                     includeInBundle = false
