@@ -20,7 +20,7 @@ PVOT-OSS coding standard.
 | `gradle/libs.versions.toml` | every version, in one place |
 | `fastlane/`, `PrivacyPolicy.md` | store listing and privacy policy, kept true to the code |
 | `REUSE.toml`, `LICENSES/` | REUSE 3.3 licensing |
-| `.github/workflows/` | build, DCO, pre-commit and REUSE checks from `PVOT-OSS/workflows` |
+| `.github/workflows/` | build, DCO and REUSE checks from `PVOT-OSS/workflows` |
 
 The `home` feature shows the state pattern every screen follows: the ViewModel exposes one
 `StateFlow<UiState<…>>` and takes events through `onEvent`; the screen draws loading, error, empty
@@ -45,7 +45,7 @@ A small app can drop `:core:model` and `:core:data`; a large one adds `:feature:
 tools/drift.py ~/apps/Notes
 ```
 
-Lists the shared files (build logic, wrapper, CI, pre-commit, editorconfig) and toolchain versions
+Lists the shared files (build logic, wrapper, CI, editorconfig) and toolchain versions
 where the app differs from the template, so a toolchain bump made here can be copied across
 deliberately.
 

@@ -19,7 +19,6 @@ SHARED = (
     "gradlew",
     "gradlew.bat",
     ".editorconfig",
-    ".pre-commit-config.yaml",
     ".github/workflows/",
 )
 TOOLCHAIN = ("agp", "kotlin", "ksp", "hilt", "composeBom", "pvot")
