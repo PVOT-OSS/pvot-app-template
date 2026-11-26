@@ -16,7 +16,11 @@ PVOT-OSS coding standard.
 | `app/` | `:app` — `Application`, `MainActivity`, `AppScaffold`, one feature package per screen (`home/`) |
 | `core/model/` | `:core:model` — pure Kotlin models, no Android |
 | `core/data/` | `:core:data` — repositories and their Hilt bindings |
-| `build-logic/convention/` | `pvot.android.application`, `pvot.android.library`, `pvot.android.compose`, `pvot.hilt`, `pvot.jvm.library` |
+| `build-logic/convention/` | `pvot.android.application`, `pvot.android.library`, `pvot.android.compose`, `pvot.hilt`, `pvot.jvm.library`, and `pvot.quality.spotless` and `pvot.quality.detekt`, which every other plugin applies |
+| `config/detekt/detekt.yml` | detekt rules, with the Compose rules |
+| `lint.xml` | Android lint severity overrides, empty by default |
+| `AGENTS.md` | rules for AI coding agents working in the app |
+| `docs/adr/` | architecture decision records and their template |
 | `gradle/libs.versions.toml` | every version, in one place |
 | `fastlane/`, `PrivacyPolicy.md` | store listing and privacy policy, kept true to the code |
 | `REUSE.toml`, `LICENSES/` | REUSE 3.3 licensing |
@@ -45,15 +49,24 @@ A small app can drop `:core:model` and `:core:data`; a large one adds `:feature:
 tools/drift.py ~/apps/Notes
 ```
 
-Lists the shared files (build logic, wrapper, CI, editorconfig) and toolchain versions
+Lists the shared files (build logic, wrapper, CI, editorconfig, detekt config, `AGENTS.md`, ADR
+template) and toolchain and quality-tool versions
 where the app differs from the template, so a toolchain bump made here can be copied across
 deliberately.
 
-## Build
+## Build and check
 
 ```sh
-./gradlew assembleDebug assembleRelease testDebugUnitTest lintDebug
+./gradlew spotlessCheck detekt lintDebug testDebugUnitTest assembleDebug assembleRelease
 ```
+
+CI runs the same checks except `assembleRelease`. `./gradlew spotlessApply` formats Kotlin and
+Gradle scripts with ktfmt (kotlinlang style) and fixes trailing whitespace and final newlines.
+detekt runs without a baseline. Lint aborts on errors; `lint.xml` holds severity overrides.
+
+An app adopting these checks with existing lint issues can freeze them in a baseline: create
+`<module>/lint-baseline.xml` containing `<issues/>`, run `./gradlew :<module>:updateLintBaseline`,
+and commit it. The baseline only ever shrinks; new code never goes into it.
 
 JDK 21 and the Android SDK are required. To build against a local PvotLib checkout, set
 `pvotLibDir=/path/to/PvotLib` in `~/.gradle/gradle.properties`.

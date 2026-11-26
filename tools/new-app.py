@@ -86,7 +86,8 @@ def main():
         "<!--\nSPDX-FileCopyrightText: 2026 Saalim Quadri <danascape@gmail.com>\n"
         "SPDX-License-Identifier: Apache-2.0\n-->\n\n"
         f"# {args.name}\n\n"
-        "## Build\n\n```sh\n./gradlew assembleDebug assembleRelease testDebugUnitTest lintDebug\n```\n"
+        "## Build\n\n```sh\n"
+        "./gradlew spotlessCheck detekt lintDebug testDebugUnitTest assembleDebug assembleRelease\n```\n"
     )
     # REUSE-IgnoreEnd
     print(f"Created {args.name} in {dest}")
