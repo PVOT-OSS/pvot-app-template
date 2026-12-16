@@ -68,5 +68,5 @@ An app adopting these checks with existing lint issues can freeze them in a base
 `<module>/lint-baseline.xml` containing `<issues/>`, run `./gradlew :<module>:updateLintBaseline`,
 and commit it. The baseline only ever shrinks; new code never goes into it.
 
-JDK 21 and the Android SDK are required. To build against a local PvotLib checkout, set
-`pvotLibDir=/path/to/PvotLib` in `~/.gradle/gradle.properties`.
+JDK 21 and the Android SDK are required. PvotLib comes from its Maven repository. To build
+it from source instead, put a checkout or submodule in `PvotLib/`; the build picks it up when present.

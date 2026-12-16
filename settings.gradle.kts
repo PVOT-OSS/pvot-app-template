@@ -37,4 +37,4 @@ include(":core:model")
 
 include(":core:data")
 
-providers.gradleProperty("pvotLibDir").orNull?.let { includeBuild(it) }
+if (file("PvotLib/settings.gradle.kts").exists()) includeBuild("PvotLib")
