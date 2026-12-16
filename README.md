@@ -57,7 +57,7 @@ deliberately.
 ## Build and check
 
 ```sh
-./gradlew spotlessCheck detekt lintDebug testDebugUnitTest assembleDebug assembleRelease
+./gradlew spotlessCheck detekt dependencyGuard :quality:konsist:test lintDebug testDebugUnitTest assembleDebug assembleRelease
 ```
 
 CI runs the same checks except `assembleRelease`. `./gradlew spotlessApply` formats Kotlin and

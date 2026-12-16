@@ -111,7 +111,7 @@ Every screen is `XScreen`, `XViewModel`, `XEvent` and, when it has effects, `XEf
 A change is done when this passes with no new warnings from it:
 
 ```sh
-./gradlew spotlessCheck detekt lintDebug testDebugUnitTest assembleDebug assembleRelease
+./gradlew spotlessCheck detekt dependencyGuard :quality:konsist:test lintDebug testDebugUnitTest assembleDebug assembleRelease
 reuse lint
 ```
 

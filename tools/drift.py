@@ -21,10 +21,11 @@ SHARED = (
     ".editorconfig",
     ".github/workflows/",
     "config/detekt/",
+    "quality/konsist/build.gradle.kts",
     "AGENTS.md",
     "docs/adr/0000-template.md",
 )
-TOOLCHAIN = ("agp", "kotlin", "ksp", "hilt", "composeBom", "pvot", "ktfmt", "spotless", "detekt", "composeRules")
+TOOLCHAIN = ("agp", "kotlin", "ksp", "hilt", "composeBom", "pvot", "ktfmt", "spotless", "detekt", "composeRules", "dependencyGuard", "konsist")
 
 
 def shared_files():

@@ -87,7 +87,7 @@ def main():
         "SPDX-License-Identifier: Apache-2.0\n-->\n\n"
         f"# {args.name}\n\n"
         "## Build\n\n```sh\n"
-        "./gradlew spotlessCheck detekt lintDebug testDebugUnitTest assembleDebug assembleRelease\n```\n"
+        "./gradlew spotlessCheck detekt dependencyGuard :quality:konsist:test lintDebug testDebugUnitTest assembleDebug assembleRelease\n```\n"
     )
     # REUSE-IgnoreEnd
     print(f"Created {args.name} in {dest}")
